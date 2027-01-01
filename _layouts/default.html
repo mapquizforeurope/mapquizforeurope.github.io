@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- if page.seo_title -%}{%- assign meta_title = page.seo_title -%}
+  {%- elsif page.title -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}
+  {%- else -%}{%- assign meta_title = site.title -%}{%- endif -%}
+  {%- if page.description -%}{%- assign meta_desc = page.description -%}
+  {%- elsif page.excerpt -%}{%- assign meta_desc = page.excerpt | strip_html | strip_newlines | truncate: 155 -%}
+  {%- else -%}{%- assign meta_desc = site.description -%}{%- endif -%}
+  {%- if page.image and page.image != "" -%}{%- assign meta_img = page.image | absolute_url -%}
+  {%- else -%}{%- assign meta_img = "/assets/img/share.jpg" | absolute_url -%}{%- endif -%}
+  {%- assign meta_url = page.url | replace: "index.html", "" | absolute_url | replace: "http://", "https://" %}
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {% if page.noindex or page.needs_email and site.contact_email == '' %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ meta_url }}">{% endif %}
+  <meta name="theme-color" content="#2552d0">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:image" content="{{ meta_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/onest.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/shoulders.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.game %}<link rel="stylesheet" href="{{ '/assets/css/game.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.game %}
+  <script type="application/ld+json">
+  [{% if page.url == "/" or page.url == "/index.html" %}{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  },{% endif %}{
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "name": {{ page.title | jsonify }},
+    "url": {{ meta_url | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "genre": ["Educational Game", "Geography Quiz"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }]
+  </script>
+  {% elsif page.layout == "post" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+    "mainEntityOfPage": {{ meta_url | jsonify }},
+    "author": { "@type": {% if page.author %}"Person"{% else %}"Organization"{% endif %}, "name": {{ page.author | default: site.title | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} }
+  }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="menu">
+    <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {% capture items %}<li><a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Map quiz</a></li>
+        <li><a href="{{ '/european-capitals-quiz/' | relative_url }}"{% if page.url == "/european-capitals-quiz/" %} aria-current="page"{% endif %}>Capitals</a></li>
+        <li><a href="{{ '/flags-of-europe-quiz/' | relative_url }}"{% if page.url == "/flags-of-europe-quiz/" %} aria-current="page"{% endif %}>Flags</a></li>
+        <li><a href="{{ '/list-of-european-countries/' | relative_url }}"{% if page.url == "/list-of-european-countries/" %} aria-current="page"{% endif %}>Countries</a></li>
+        <li><a href="{{ '/blank-map-of-europe/' | relative_url }}"{% if page.url == "/blank-map-of-europe/" %} aria-current="page"{% endif %}>Print a map</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains "/blog/" %} aria-current="page"{% endif %}>Articles</a></li>{% for p in site.new_pages %}{% if p.show_in_menu %}<li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.menu_name | default: p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+    <nav class="wide-nav" aria-label="Main"><ul>{{ items }}</ul></nav>
+    <details><summary>Menu</summary><nav aria-label="Menu"><ul>{{ items }}</ul></nav></details>
+  </header>
+
+  {{ content }}
+
+  <footer class="foot">
+    <ul class="big"><li><a href="{{ '/' | relative_url }}">Map quiz</a></li><li><a href="{{ '/european-capitals-quiz/' | relative_url }}">Capitals quiz</a></li><li><a href="{{ '/flags-of-europe-quiz/' | relative_url }}">Flags quiz</a></li><li><a href="{{ '/name-the-countries-of-europe/' | relative_url }}">Name them all</a></li><li><a href="{{ '/list-of-european-countries/' | relative_url }}">Country list</a></li><li><a href="{{ '/blank-map-of-europe/' | relative_url }}">Printable maps</a></li><li><a href="{{ '/blog/' | relative_url }}">Articles</a></li></ul>
+    <ul><li><a href="{{ '/about/' | relative_url }}">About</a></li>{% if site.contact_email != '' %}<li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>{% endif %}<li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li><li><a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a></li><li><a href="{{ '/cookie-policy/' | relative_url }}">Cookies</a></li><li><a href="{{ '/terms/' | relative_url }}">Terms</a></li><li><a href="{{ '/disclaimer/' | relative_url }}">Disclaimer</a></li>{% for p in site.new_pages %}<li><a href="{{ p.url | relative_url }}">{{ p.menu_name | default: p.title }}</a></li>{% endfor %}</ul>
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. Free to play at home and in class.</p>
+  </footer>
+  {% if page.layout == "post" %}<script src="{{ '/assets/js/share.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {% unless page.game %}<script src="{{ '/assets/js/contents.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endunless %}
+  {% if page.game %}<script src="{{ '/assets/js/europe-data.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/quiz.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+</body>
+</html>

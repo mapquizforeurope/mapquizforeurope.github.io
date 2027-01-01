@@ -1,0 +1,1 @@
+<li>{% if post.image and post.image != "" %}<img src="{{ post.image | relative_url }}" alt="" width="1200" height="630" loading="lazy">{% else %}<span></span>{% endif %}<div><a href="{{ post.url | relative_url }}">{{ post.title }}</a><p>{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p></div></li>

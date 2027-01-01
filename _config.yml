@@ -1,0 +1,32 @@
+# ---------- Website settings ----------
+title: "Map Quiz for Europe"
+description: "A free Europe map quiz with countries, capitals, flags and printable maps."
+
+# Write your email between the quotes. The Contact page then appears in the footer.
+contact_email: ""
+
+# ---------- Leave everything below as it is ----------
+url: "https://mapquizforeurope.github.io"
+lang: en
+timezone: Asia/Karachi
+future: true
+permalink: /blog/:title/
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+collections:
+  new_pages:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope: { path: "google51b5fb9fdd0b78ef.html" }
+    values: { sitemap: false }
+  - scope: { path: "", type: "new_pages" }
+    values: { layout: "page" }
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "pages" }
+    values: { layout: "page" }
+exclude:
+  - README.md
