@@ -1,6 +1,6 @@
 ---
 title: "Terms of Use"
-seo_title: "Terms of Use | Map Quiz for Europe"
+seo_title: "Terms of Use for Players, Parents and Teachers"
 description: "The simple rules for playing the Europe quiz and for printing our maps at home or in class."
 permalink: /terms/
 updated: 2027-01-01

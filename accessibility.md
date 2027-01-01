@@ -1,6 +1,6 @@
 ---
 title: "Accessibility"
-seo_title: "Accessibility | Map Quiz for Europe"
+seo_title: "Accessibility: Keyboard, Zoom and Less Motion"
 description: "Ways to play the Europe quiz with a keyboard, on a small screen, with a zoomed map or without animation."
 permalink: /accessibility/
 updated: 2027-01-01

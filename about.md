@@ -1,6 +1,6 @@
 ---
 title: "About Us"
-seo_title: "About Us | Map Quiz for Europe"
+seo_title: "Who Makes This Free Europe Geography Quiz?"
 description: "Who makes this free Europe map quiz, which map data we use, and how we decide which countries to include."
 permalink: /about/
 ---

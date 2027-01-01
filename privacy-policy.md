@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-seo_title: "Privacy Policy | Map Quiz for Europe"
+seo_title: "Privacy Policy: What We Store and What We Don’t"
 description: "What the Europe map quiz keeps in your browser, what our web host records, and how to delete your results."
 permalink: /privacy-policy/
 updated: 2027-01-01
@@ -20,7 +20,7 @@ The game saves these things in your browser's local storage:
 - The stamps in your passport and your weak spots
 - Your options, such as sound and borders
 
-They stay on your device and are not sent to us. You can delete your stamps and weak spots in the game under My passport. To delete everything, clear the site data for this website in your browser settings.
+They stay on your device and are not sent to us. You can delete your stamps and weak spots in the game under Passport. To delete everything, clear the site data for this website in your browser settings.
 
 ## Hosting
 

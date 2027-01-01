@@ -1,33 +1,19 @@
 {%- assign m = include.mode | default: 'find' -%}
-<div class="quiz mode-{{ m }}" id="quiz" data-mode="{{ m }}">
-  <div class="q-tabs" role="group" aria-label="Game mode">
-    <button type="button" data-mode="find">Find it</button>
-    <button type="button" data-mode="choice">Pick the name</button>
-    <button type="button" data-mode="type">Type them all</button>
-    <button type="button" data-mode="capitals">Capitals</button>
-    <button type="button" data-mode="flags">Flags</button>
-    <button type="button" data-mode="learn">Learn</button>
-    <button type="button" class="pass" id="qPass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM12.500 7.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM9.500 17.500h6"/></svg>My passport <b id="qStamps">0</b></button>
+<section class="quiz mode-{{ m }}" id="quiz" data-mode="{{ m }}" aria-label="{{ include.title }}">
+  <div class="q-stage" id="qStage"><div class="q-map" id="qMap">{% include map.svg %}</div></div>
+  <div class="q-side" id="qSide">
+    <h1>{{ include.title }}</h1>
+    <div class="ask" id="qAsk" aria-live="polite"><small>{{ include.sub }}</small><strong>Europe</strong></div>
+    <p class="q-tipline" id="qTipLine" hidden></p>
+    <div id="qTypeBox" hidden><label for="qInput">Type a country name</label><input type="text" id="qInput" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></div>
+    <div class="q-opts" id="qOpts" hidden></div>
+    <div class="learn" id="qLearn" hidden></div>
+    <div class="row" id="qActs"><button type="button" id="qHint">Hint</button><button type="button" id="qSkip">Skip</button></div>
+    <div class="q-nums" id="qNums"><div class="q-bar" id="qBar" aria-hidden="true"></div><span><strong id="qDone">0/46</strong> done</span><span><strong id="qAcc">&ndash;</strong> first try</span><span><strong id="qTime">0:00</strong></span></div>
   </div>
-  <div class="q-body">
-    <div class="q-stage" id="qStage">
-      <div class="q-map" id="qMap">{% include map.svg %}</div>
-      <div class="q-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button></div>
-    </div>
-    <div class="q-inset" id="qInset"><span>Small countries, enlarged</span></div>
-    <div class="q-card">
-      <div class="ask" id="qAsk" aria-live="polite"><small>Europe</small><strong>Loading&hellip;</strong></div>
-      <p class="q-tipline" id="qTipLine" hidden></p>
-      <div id="qTypeBox" hidden><label for="qInput">Type a country name</label><input type="text" id="qInput" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></div>
-      <div class="q-opts" id="qOpts" hidden></div>
-      <div class="learn" id="qLearn" hidden></div>
-      <div class="q-nums" id="qNums"><div><strong id="qDone">0/46</strong><span>Done</span></div><div><strong id="qAcc">&ndash;</strong><span>First try</span></div><div><strong id="qTime">0:00</strong><span>Time</span></div></div>
-      <div class="q-bar" id="qBar" aria-hidden="true"></div>
-      <div class="row" id="qActs"><button type="button" class="qb" id="qHint">Hint</button><button type="button" class="qb" id="qSkip">Skip</button></div>
-    </div>
-  </div>
-  <div class="q-foot">
-    <label class="pickreg" for="qRegion"><span>Countries</span><select id="qRegion">
+  <div class="q-inset" id="qInset"><span>Small countries, enlarged</span></div>
+  <div class="q-top">
+    <label for="qRegion" class="sr">Countries to play</label><select id="qRegion">
       <option value="all">All 46 countries</option>
       <option value="W">Western Europe (9)</option>
       <option value="N">Northern Europe (10)</option>
@@ -36,15 +22,25 @@
       <option value="eu">European Union (27)</option>
       <option value="all47">All 47, with T&uuml;rkiye</option>
       <option value="weak">My weak spots</option>
-    </select></label>
-    <ul class="q-key" id="qKey"><li><i class="c1"></i>1st try</li><li><i class="c2"></i>2nd</li><li><i class="c3"></i>3rd</li><li><i class="c4"></i>Missed</li></ul>
-    <div class="q-tools">
-      <button type="button" class="qb" id="qNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 4v7h-7"/></svg><span>Restart</span></button>
-      <button type="button" class="qb" id="qBorders" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 5v6l4 3v5M10 11H3"/></svg><span>Borders</span></button>
-      <button type="button" class="qb" id="qSound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg><span>Sound</span></button>
-      <button type="button" class="qb" id="qFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Full screen</span></button>
-    </div>
+    </select>
+    <button type="button" id="qPass">Passport <b id="qStamps">0</b></button>
+  </div>
+  <div class="q-tools">
+    <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="qBorders" aria-pressed="true" aria-label="Show borders" title="Show or hide borders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 5v6l4 3v5M10 11H3"/></svg></button>
+    <button type="button" id="qSound" aria-pressed="true" aria-label="Sound" title="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg></button>
+    <button type="button" id="qNew" aria-label="Start again" title="Start again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 4v7h-7"/></svg></button>
+    <button type="button" id="qFull" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+  </div>
+  <div class="q-dock" role="group" aria-label="Game mode">
+    <button type="button" data-mode="find">Find it<span>Click the country</span></button>
+    <button type="button" data-mode="choice">Pick the name<span>Four answers</span></button>
+    <button type="button" data-mode="type">Type them all<span>From memory</span></button>
+    <button type="button" data-mode="capitals">Capitals<span>City to country</span></button>
+    <button type="button" data-mode="flags">Flags<span>Flag to country</span></button>
+    <button type="button" data-mode="learn">Learn<span>Look around first</span></button>
   </div>
   <dialog class="q-dlg" id="qDlg" aria-labelledby="qDlgT"><h2 id="qDlgT">My passport</h2><p id="qDlgP"></p><div class="stamps" id="qGrid"></div><div class="acts"><button type="button" class="qb" id="qWipe">Start a new passport</button><button type="button" class="qb main" id="qClose">Done</button></div></dialog>
-  <noscript><p style="padding:1rem">The quiz needs JavaScript. You can still use our <a href="/list-of-european-countries/">list of European countries</a>.</p></noscript>
-</div>
+  <noscript><p class="nojs">The quiz needs JavaScript. You can still use our <a href="/list-of-european-countries/">list of European countries</a>.</p></noscript>
+</section>

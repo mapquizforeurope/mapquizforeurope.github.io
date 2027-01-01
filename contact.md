@@ -1,6 +1,6 @@
 ---
 title: "Contact Us"
-seo_title: "Contact Us | Map Quiz for Europe"
+seo_title: "Report a Map Mistake or Send Us Your Idea"
 description: "Report a mistake on the map, a problem with the quiz, or an idea for a new mode."
 permalink: /contact/
 needs_email: true

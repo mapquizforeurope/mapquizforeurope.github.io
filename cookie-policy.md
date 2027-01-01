@@ -1,6 +1,6 @@
 ---
 title: "Cookie Policy"
-seo_title: "Cookie Policy | Map Quiz for Europe"
+seo_title: "Cookie Policy: This Website Sets No Cookies"
 description: "No cookies here. See where the quiz keeps your passport stamps and best times, and how to remove them."
 permalink: /cookie-policy/
 updated: 2027-01-01
@@ -14,7 +14,7 @@ The game uses your browser's local storage, which is a small space on your own d
 
 ## How to delete it
 
-- Open **My passport** and press **Start a new passport** to delete your stamps and weak spots.
+- Open **Passport** and press **Start a new passport** to delete your stamps and weak spots.
 - To delete everything, clear the site data for this website in your browser settings.
 
 ## If this changes

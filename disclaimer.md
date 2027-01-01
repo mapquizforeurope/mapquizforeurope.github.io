@@ -1,6 +1,6 @@
 ---
 title: "Disclaimer"
-seo_title: "Disclaimer | Map Quiz for Europe"
+seo_title: "Disclaimer: Borders and Disputed Places on Our Map"
 description: "About the borders, names and numbers on our map of Europe, and what they do and do not mean."
 permalink: /disclaimer/
 updated: 2027-01-01
